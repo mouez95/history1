@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes radiant-green-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px 2px rgba(16, 185, 129, 0.7), 0 0 14px 4px rgba(16, 185, 129, 0.35);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(16, 185, 129, 0.92), 0 0 20px 6px rgba(16, 185, 129, 0.5);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes radiant-red-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px 2px rgba(239, 68, 68, 0.7), 0 0 14px 4px rgba(239, 68, 68, 0.35);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(239, 68, 68, 0.92), 0 0 20px 6px rgba(239, 68, 68, 0.5);
+    transform: scale(1.08);
+  }
+}
+
+.glow-dot-strong {
+  background-color: #10b981;
+  box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.75), 0 0 16px 4px rgba(16, 185, 129, 0.38);
+  animation: radiant-green-pulse 2.2s ease-in-out infinite;
+}
+
+.glow-dot-uncertain {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.75), 0 0 16px 4px rgba(239, 68, 68, 0.38);
+  animation: radiant-red-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes tarot-wind-descend {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, -110vh, 0) rotate(-5deg) scale(0.86);
+  }
+  55% {
+    opacity: 0.96;
+    transform: translate3d(-14px, 16px, 0) rotate(1.8deg) scale(1.02);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(6px, -6px, 0) rotate(-0.7deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes tarot-sky-dissolve {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(-10px, -64px, 0) scale(1.04) rotate(1.4deg);
+    filter: blur(4px) brightness(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -190px, 0) scale(1.14) rotate(3deg);
+    filter: blur(18px) brightness(1.65);
+  }
+}
+
+.tarot-card-descend {
+  animation: tarot-wind-descend 0.78s cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
+}
+
+.tarot-card-dissolve {
+  animation: tarot-sky-dissolve 0.72s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes silver-starburst-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.09);
+    opacity: 0.98;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.72;
+  }
+}
+
+.silver-starburst-rays {
+  animation: silver-starburst-spin 9s linear infinite;
+}
+
+@keyframes tarot-gold-sweep {
+  0% {
+    transform: translate3d(-130%, -130%, 0) rotate(24deg);
+    opacity: 0.1;
+  }
+  45% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(130%, 130%, 0) rotate(24deg);
+    opacity: 0.1;
+  }
+}
+
+@keyframes tarot-aurora-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 0.85;
+  }
+}
+
+.tarot-gold-sweep {
+  animation: tarot-gold-sweep 4.6s ease-in-out infinite;
+}
+
+.tarot-aurora-breathe {
+  animation: tarot-aurora-breathe 6.5s ease-in-out infinite;
+}
+
+.portal-cue-3d-stage {
+  perspective: 1150px;
+  transform-style: preserve-3d;
+}
+
+@keyframes portal-carpet-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(-34px, -210px, -240px) rotateX(62deg) rotateY(-24deg) rotateZ(-10deg) skewX(9deg) scale3d(0.42, 0.42, 0.42);
+    filter: blur(16px) brightness(1.4);
+  }
+  34% {
+    opacity: 0.9;
+    transform: translate3d(24px, -58px, 45px) rotateX(-24deg) rotateY(18deg) rotateZ(6deg) skewX(-7deg) scale3d(0.92, 0.92, 1);
+    filter: blur(2px) brightness(1.25);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(-10px, 12px, 78px) rotateX(14deg) rotateY(-10deg) rotateZ(-3deg) skewX(3deg) scale3d(1.06, 1.06, 1);
+    filter: blur(0px) brightness(1.12);
+  }
+  85% {
+    opacity: 1;
+    transform: translate3d(4px, -4px, 32px) rotateX(-5deg) rotateY(4deg) rotateZ(1deg) scale3d(1.02, 1.02, 1);
+    filter: blur(0px) brightness(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale3d(1, 1, 1);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes portal-carpet-hover {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 18px) rotateX(2.5deg) rotateY(-4deg) rotateZ(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0px, -7px, 42px) rotateX(-3.2deg) rotateY(4.2deg) rotateZ(0.8deg);
+  }
+}
+
+@keyframes portal-smoke-scatter {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale3d(1, 1, 1);
+    filter: blur(0px) brightness(1.08);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translate3d(-12px, -36px, 56px) rotateX(18deg) rotateY(12deg) rotateZ(4deg) skewX(-5deg) scale3d(1.09, 0.94, 1);
+    filter: blur(3px) brightness(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, -118px, 110px) rotateX(44deg) rotateY(-20deg) rotateZ(-11deg) skewX(10deg) scale3d(1.26, 0.78, 1);
+    filter: blur(20px) brightness(1.75);
+  }
+}
+
+@keyframes golden-smoke-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.portal-carpet-arrive {
+  transform-style: preserve-3d;
+  animation:
+    portal-carpet-arrive 1.08s cubic-bezier(0.18, 0.9, 0.26, 1) forwards,
+    portal-carpet-hover 4.2s ease-in-out 1.08s infinite;
+}
+
+.portal-smoke-scatter {
+  transform-style: preserve-3d;
+  animation: portal-smoke-scatter 1.05s cubic-bezier(0.38, 0, 0.2, 1) forwards;
+}
+
+.golden-smoke-fantasy-text {
+  background-image: linear-gradient(
+    135deg,
+    #fffbeb 0%,
+    #fde047 22%,
+    #f59e0b 46%,
+    #ffffff 60%,
+    #fbbf24 78%,
+    #d97706 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: golden-smoke-shimmer 3.2s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 12px rgba(251, 191, 36, 0.82))
+    drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

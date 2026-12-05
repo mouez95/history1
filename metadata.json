@@ -1,0 +1,6 @@
+{
+  "name": "تحليلات توقعات كرة القدم — لوحة الإحصائيات والاحتمالات",
+  "description": "لوحة تحكم تحليلية لعرض إحصائيات المباريات التاريخية، دقة نماذج التوقع، واحتمالات الفوز والقيمة المتوقعة مستندة إلى بيانات karidasd/football-predictions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
